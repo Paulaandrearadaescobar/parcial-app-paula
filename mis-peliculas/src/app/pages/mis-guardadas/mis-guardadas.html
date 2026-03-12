@@ -1,0 +1,21 @@
+<div style="background:#141414; min-height:100vh; padding:20px;">
+  <nav style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <button routerLink="/" style="background:#e50914; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer;">← Volver</button>
+    <h1 style="color:white; margin:0;">⭐ Mis Guardadas</h1>
+  </nav>
+
+  <p *ngIf="guardadas.length === 0" style="color:#aaa; text-align:center; margin-top:50px; font-size:18px;">
+    No tienes películas guardadas aún.
+  </p>
+
+  <div style="display:flex; flex-wrap:wrap; gap:12px;">
+    <div *ngFor="let p of guardadas" style="width:150px; text-align:center;">
+      <img [src]="'https://image.tmdb.org/t/p/w300' + p.poster_path" style="width:100%; border-radius:8px;">
+      <p style="color:white; font-size:12px;">{{ p.title }}</p>
+      <button (click)="eliminar(p.id)"
+        style="background:#333; color:red; border:1px solid red; padding:4px 8px; border-radius:4px; cursor:pointer; width:100%;">
+        🗑 Eliminar
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="container">
+  <nav style="background:#e50914; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+    <h1 style="color:white; margin:0;">🎬 Mis Películas</h1>
+    <a routerLink="/guardadas" style="color:white; text-decoration:none; font-weight:bold;">⭐ Guardadas</a>
+  </nav>
+
+  <div style="padding:20px; background:#141414; min-height:100vh;">
+    <h2 style="color:white;">😂 Comedia</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+      <div *ngFor="let p of comedia" [routerLink]="['/detalle', p.id]"
+        style="cursor:pointer; width:150px;">
+        <img [src]="'https://image.tmdb.org/t/p/w300' + p.poster_path"
+          style="width:100%; border-radius:8px;">
+        <p style="color:white; font-size:12px; text-align:center;">{{ p.title }}</p>
+      </div>
+    </div>
+
+    <h2 style="color:white;">😱 Terror</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:12px;">
+      <div *ngFor="let p of terror" [routerLink]="['/detalle', p.id]"
+        style="cursor:pointer; width:150px;">
+        <img [src]="'https://image.tmdb.org/t/p/w300' + p.poster_path"
+          style="width:100%; border-radius:8px;">
+        <p style="color:white; font-size:12px; text-align:center;">{{ p.title }}</p>
+      </div>
+    </div>
+  </div>
+</div>

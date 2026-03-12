@@ -1,0 +1,17 @@
+<p>detalle works!</p>
+<div style="background:#141414; min-height:100vh; padding:20px; color:white;" *ngIf="pelicula">
+  <button routerLink="/" style="background:#e50914; color:white; border:none; padding:8px 16px; border-radius:4px; cursor:pointer; margin-bottom:20px;">← Volver</button>
+  <div style="display:flex; gap:30px; flex-wrap:wrap;">
+    <img [src]="'https://image.tmdb.org/t/p/w300' + pelicula.poster_path" style="border-radius:12px; width:250px;">
+    <div>
+      <h1>{{ pelicula.title }}</h1>
+      <p style="color:#aaa; max-width:500px;">{{ pelicula.overview }}</p>
+      <p>⭐ {{ pelicula.vote_average | number:'1.1-1' }} / 10</p>
+      <p>📅 {{ pelicula.release_date }}</p>
+      <button (click)="guardar()" [disabled]="guardada"
+        style="background:#e50914; color:white; border:none; padding:12px 24px; border-radius:6px; cursor:pointer; font-size:16px; margin-top:16px;">
+        {{ guardada ? '✅ Ya guardada' : '⭐ Guardar película' }}
+      </button>
+    </div>
+  </div>
+</div>
